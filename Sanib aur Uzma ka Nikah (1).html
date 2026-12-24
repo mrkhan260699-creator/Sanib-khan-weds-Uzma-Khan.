@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanib aur Uzma ka Nikah</title>
+<meta name="claude:search" content="Sanib Khan Mewati aur Uzma Khan Mewati ke nikah ka mobile invitation. Darwaze kholne par family, tareekh, countdown, venue map aur ringtone ka button dikhta hai.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#0f3b35;--deep:#092a26;--ink:#ffc2d4;--gold:#dcb568;--rose:#8c2c47;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b2d29;--deep:#061d1a}}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:italic 500 17px/1.6 "Playfair Display",serif;text-transform:capitalize;text-align:center}
+main{max-width:430px;margin:auto;padding:20px 18px 40px}
+.arch{border:2px solid var(--gold);border-radius:220px 220px 8px 8px;padding:100px 14px 30px;outline:1px solid var(--gold);outline-offset:5px}
+h1{font:700 clamp(34px,10.5vw,46px)/1.3 "Dancing Script",cursive;color:#ffd978;text-shadow:0 0 14px #ffb84d99,0 2px 0 #8c2c47;padding:4px 0}
+h2{font:700 30px "Dancing Script",cursive;color:var(--gold);margin-bottom:8px}
+.amp{font:700 30px "Dancing Script",cursive;color:#ff9db5;margin:10px 0}
+small{display:block;font-size:15px;line-height:1.5;margin-top:4px}
+section{padding:36px 4px 0}
+.count{display:flex;justify-content:center;gap:18px;margin-top:14px}
+.count b{display:block;font:700 32px "Dancing Script",cursive;color:var(--gold)}
+a,button{display:block;width:100%;margin-top:14px;padding:14px;border-radius:40px;border:1px solid var(--gold);font:italic 700 17px "Playfair Display",serif;text-transform:capitalize;text-decoration:none;cursor:pointer;background:var(--gold);color:#092a26}
+.alt{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#gate{position:fixed;inset:0;z-index:5;display:flex}
+.door{flex:1;background:var(--rose) repeating-linear-gradient(45deg,transparent 0 22px,#dcb56833 22px 23px);border:6px double var(--gold);transition:transform 1.3s ease-in-out}
+#open{position:absolute;top:50%;left:50%;translate:-50% -50%;width:190px;height:190px;border-radius:50%;margin:0;font:700 24px/1.35 "Dancing Script",cursive;box-shadow:0 0 0 8px var(--rose),0 0 0 10px var(--gold)}
+#gate.go{pointer-events:none}
+.go .door:first-child{transform:translateX(-101%)}
+.go .door:nth-child(2){transform:translateX(101%)}
+.go #open{display:none}
+@media(prefers-reduced-motion:reduce){.door{transition:none}}
+</style>
+</head>
+<body>
+<div id="gate"><div class="door"></div><div class="door"></div><button id="open">Sanib &amp; Uzma<br>Kholne ke liye chhuein</button></div>
+<main>
+<div class="arch">
+<p style="max-width:220px;margin:auto">Aapko hamare nikah mein dil se dawat hai</p>
+<section style="padding-top:18px">
+<h1>Sanib Khan Mewati</h1>
+<small>Son Of<br>(Mr. Intzar Khan Mewati Aur<br>Mrs. Noshaba Khan Mewati)</small>
+<p class="amp">With</p>
+<h1>Uzma Khan Mewati</h1>
+<small id="bride"></small>
+</section>
+</div>
+<section>
+<h2>Nikah</h2>
+<p>Saturday, 16 January 2027<br>Raat 10 baje</p>
+<div class="count" id="count" aria-label="Nikah tak bacha samay"></div>
+</section>
+<section>
+<h2>Wedding Location</h2>
+<p>Glorious Resort, Joya Road,<br>Amroha, U.P.</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=RFVC%2BV2X%2C%20Joya%2C%20Uttar%20Pradesh%20244222" target="_blank" rel="noopener">📍 Google Maps par dekhein</a>
+<button class="alt" id="song">♫ Ringtone bajayein</button>
+</section>
+<section>
+<p>Aapki duaon aur maujoodgi ka intezaar rahega.</p>
+<h2 style="margin-top:18px">With love,<br>the Mewati &amp; Khan families</h2>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$("bride").innerHTML = "Daughter Of<br>(Mr. And Mrs. Saleem Khan)";
+let ctx, loop;
+function ring(){
+  [784,988,1175,988,1319,1175,988,880].forEach((f,i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i*.28;
+    o.frequency.value = f;
+    g.gain.setValueAtTime(.18, t);
+    g.gain.exponentialRampToValueAtTime(.001, t+.6);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t+.6);
+  });
+}
+function play(){
+  if (ctx) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  ctx = new AC(); ctx.resume(); ring(); loop = setInterval(ring, 3200);
+  $("song").textContent = "♫ Ringtone band karein";
+}
+function stop(){
+  if (!ctx) return;
+  clearInterval(loop); ctx.close(); ctx = null;
+  $("song").textContent = "♫ Ringtone bajayein";
+}
+$("open").onclick = () => { $("gate").classList.add("go"); play(); };
+$("song").onclick = () => ctx ? stop() : play();
+document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+const end = new Date("2027-01-16T22:00:00+05:30");
+function tick(){
+  const s = Math.floor((end - Date.now()) / 1000);
+  if (s <= 0) { $("count").textContent = "Mubarak ho!"; return; }
+  $("count").innerHTML = [[s/86400,"din"],[s/3600%24,"ghante"],[s/60%60,"minute"],[s%60,"second"]]
+    .map(([v,l]) => `<div><b>${Math.floor(v)}</b>${l}</div>`).join("");
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
